@@ -1,0 +1,15 @@
+digraph IAM {
+ graph [rankdir=TB,bgcolor="white",pad=.3,nodesep=.3,ranksep=.45,label="AWS IAM | Policy evaluation lab",labelloc=t,fontsize=23,fontname="DejaVu Sans"];
+ node [shape=box,style="rounded,filled",fillcolor="#eef4fb",color="#456789",fontname="DejaVu Sans",fontsize=12,margin=".2,.13"];
+ edge [color="#64748b",fontname="DejaVu Sans",fontsize=10];
+ request [label="Simulated S3 request\nAction + resource ARN"];
+ mode [label="IAM Policy Simulator\nCustom mode",fillcolor="#dbeafe"];
+ base [label="Scenario 1\nBase identity policy"];
+ deny [label="Scenario 2\nBase + explicit deny"];
+ bound [label="Scenario 3\nBase + permissions boundary"];
+ r1 [label="3 allowed\n2 implicit denies",fillcolor="#e7f5ed"];
+ r2 [label="2 allowed\n1 explicit + 2 implicit denies",fillcolor="#fff0e3"];
+ r3 [label="1 allowed\n4 implicit denies",fillcolor="#fff0e3"];
+ note [shape=note,label="Simulation only: no live S3 resources or IAM principals modified",fillcolor="#f1f5f9"];
+ request -> mode; mode -> {base deny bound}; {rank=same;base deny bound}; base->r1;deny->r2;bound->r3; {rank=same;r1 r2 r3}; {r1 r2 r3}->note;
+}
